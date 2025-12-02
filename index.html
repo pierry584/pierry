@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Regras de Etiqueta — Guia Prático</title>
+  <meta name="description" content="Um site simples e responsivo com regras de etiqueta, exemplos, dicas e um quiz interativo." />
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --muted:#6b7280; --accent:#2563eb; --glass:rgba(255,255,255,0.6);
+    }
+    [data-theme="dark"]{ --bg:#0b1220; --card:#071027; --muted:#94a3b8; --accent:#60a5fa; --glass:rgba(255,255,255,0.04); color:#e6eef8 }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial; background:linear-gradient(180deg,var(--bg),#fff); color: #081029;}
+    header{display:flex;align-items:center;justify-content:space-between;padding:28px 20px;gap:16px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+
+    main{max-width:1100px;margin:12px auto;padding:18px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 6px 18px rgba(9,18,35,0.06);transition:transform .22s,box-shadow .22s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 12px 28px rgba(9,18,35,0.12)}
+    .rule-title{display:flex;align-items:center;gap:12px;font-weight:600}
+    .badge{width:44px;height:44px;border-radius:10px;background:var(--glass);display:inline-grid;place-items:center;font-weight:700}
+    .muted{color:var(--muted);font-size:14px}
+
+    .actions{display:flex;gap:10px;align-items:center}
+    button{background:var(--accent);border:none;color:white;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+    button.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--muted);font-weight:600}
+
+    .section-title{display:flex;align-items:end;justify-content:space-between;margin-bottom:8px}
+
+    .details{margin-top:10px;color:var(--muted);line-height:1.5}
+
+    /* expandible */
+    .expand{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(0,0,0,0.05)}
+    .card.open .expand{display:block}
+
+    /* quiz */
+    .quiz-question{margin-bottom:12px}
+    .options{display:flex;flex-direction:column;gap:8px}
+    .opt{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);cursor:pointer}
+    .opt.selected{border-color:var(--accent);box-shadow:0 6px 14px rgba(37,99,235,0.08)}
+
+    footer{max-width:1100px;margin:24px auto;padding:18px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    @media (max-width:520px){header{padding:18px} .logo{width:48px;height:48px} h1{font-size:18px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">ET</div>
+      <div>
+        <h1>Regras de Etiqueta — Guia Prático</h1>
+        <p class="lead">Dicas simples para se comportar com educação em várias situações do dia a dia.</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btnTheme" aria-pressed="false">Modo escuro</button>
+      <button id="btnPrint" class="ghost">Imprimir</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="section-title">
+        <h2 style="margin:0">O que é etiqueta?</h2>
+        <span class="muted">Breve definição</span>
+      </div>
+      <p class="details">Etiqueta são regras de comportamento social que ajudam a tornar as interações mais agradáveis e respeitosas. Não se trata apenas de formalidade — pequenas atitudes (como ouvir sem interromper) fazem muita diferença.</p>
+    </section>
+
+    <section style="margin-top:18px">
+      <div class="section-title">
+        <h2 style="margin:0">Regras essenciais</h2>
+        <span class="muted">Clique para ver exemplos</span>
+      </div>
+
+      <div class="grid" id="rulesGrid">
+        <!-- regra 1 -->
+        <article class="card" data-index="1">
+          <div class="rule-title"><div class="badge">1</div> Cumprimente com atenção</div>
+          <div class="muted">Sorriso, olhar e um "olá" são suficientes.</div>
+          <div class="expand">
+            <p class="details">Ao cumprimentar, faça contato visual e diga o nome da pessoa se souber. Em ambientes formais, aperto de mão com firmeza moderada é apropriado; em contextos informais, um abraço apenas se houver intimidade.</p>
+          </div>
+        </article>
+
+        <!-- regra 2 -->
+        <article class="card" data-index="2">
+          <div class="rule-title"><div class="badge">2</div> Respeite o espaço pessoal</div>
+          <div class="muted">Mantenha distância apropriada.</div>
+          <div class="expand">
+            <p class="details">Em filas, transportes e ambientes de trabalho, evite ficar muito perto. Observe sinais não-verbais e ajuste sua posição quando necessário.</p>
+          </div>
+        </article>
+
+        <!-- regra 3 -->
+        <article class="card" data-index="3">
+          <div class="rule-title"><div class="badge">3</div> Seja pontual</div>
+          <div class="muted">Respeita o tempo alheio.</div>
+          <div class="expand">
+            <p class="details">Chegar na hora combinada demonstra respeito. Se for atrasar, avise com antecedência e peça desculpas ao chegar.</p>
+          </div>
+        </article>
+
+        <!-- regra 4 -->
+        <article class="card" data-index="4">
+          <div class="rule-title"><div class="badge">4</div> Use a linguagem adequada</div>
+          <div class="muted">Adapte seu discurso ao contexto.</div>
+          <div class="expand">
+            <p class="details">Evite gírias em ambientes formais. Seja claro e objetivo; trate superiores com cortesia e mantenha profissionalismo quando necessário.</p>
+          </div>
+        </article>
+
+        <!-- regra 5 -->
+        <article class="card" data-index="5">
+          <div class="rule-title"><div class="badge">5</div> Ouça ativamente</div>
+          <div class="muted">Dar atenção é sinal de respeito.</div>
+          <div class="expand">
+            <p class="details">Não interrompa, faça perguntas para mostrar interesse e repita brevemente pontos-chave para confirmar que entendeu.</p>
+          </div>
+        </article>
+
+        <!-- regra 6 -->
+        <article class="card" data-index="6">
+          <div class="rule-title"><div class="badge">6</div> Celular em modo silencioso</div>
+          <div class="muted">Evite distrair os outros.</div>
+          <div class="expand">
+            <p class="details">Coloque no silencioso em reuniões, palestras e jantares. Se precisar atender, afaste-se para não interromper.</p>
+          </div>
+        </article>
+
+        <!-- regra 7 -->
+        <article class="card" data-index="7">
+          <div class="rule-title"><div class="badge">7</div> Cuidado com o tom de voz</div>
+          <div class="muted">Fale com calma e clareza.</div>
+          <div class="expand">
+            <p class="details">Evite gritar, falar muito alto ou usar sarcasmo em contextos sensíveis. Ajuste o volume conforme o ambiente.</p>
+          </div>
+        </article>
+
+        <!-- regra 8 -->
+        <article class="card" data-index="8">
+          <div class="rule-title"><div class="badge">8</div> Ofereça ajuda quando for apropriado</div>
+          <div class="muted">Gentileza gera gentileza.</div>
+          <div class="expand">
+            <p class="details">Segurar a porta, ajudar com bagagem ou orientar alguém novo no trabalho são pequenas atitudes que mostram consideração.</p>
+          </div>
+        </article>
+
+        <!-- regra 9 -->
+        <article class="card" data-index="9">
+          <div class="rule-title"><div class="badge">9</div> Agradeça e peça desculpas</div>
+          <div class="muted">Reconheça favores e erros.</div>
+          <div class="expand">
+            <p class="details">Um "obrigado" sincero ou um pedido de desculpas curto e objetivo melhora relações. Evite desculpas excessivas que pareçam insegurança.</p>
+          </div>
+        </article>
+
+        <!-- regra 10 -->
+        <article class="card" data-index="10">
+          <div class="rule-title"><div class="badge">10</div> Vista-se conforme a ocasião</div>
+          <div class="muted">Aparência comunica respeito.</div>
+          <div class="expand">
+            <p class="details">Considere o tipo de evento e o código de vestimenta. Roupas limpas e bem cuidadas passam imagem de cuidado pessoal.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section style="margin-top:18px" class="card">
+      <div class="section-title">
+        <h2 style="margin:0">Exemplos práticos</h2>
+        <span class="muted">Em casa, trabalho e eventos</span>
+      </div>
+      <ul class="details">
+        <li><strong>Reunião de trabalho:</strong> Chegue 5–10 minutos antes, aponte soluções em vez de apenas problemas.</li>
+        <li><strong>Jantar formal:</strong> Mantenha o telefone distante, use talheres de fora para dentro e converse em tom moderado.</li>
+        <li><strong>Transporte público:</strong> Ceda o assento para quem precisa e evite ocupar mais espaço do que o necessário.</li>
+      </ul>
+    </section>
+
+    <section style="margin-top:18px" class="card" id="quizCard">
+      <div class="section-title">
+        <h2 style="margin:0">Quiz rápido</h2>
+        <span class="muted">Teste seus conhecimentos (3 perguntas)</span>
+      </div>
+
+      <div id="quizArea" style="margin-top:12px">
+        <!-- Questions inserted by JS -->
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button id="btnCheck">Ver resultado</button>
+        <button id="btnReset" class="ghost">Refazer</button>
+      </div>
+
+      <div id="quizResult" style="margin-top:12px;color:var(--muted)"></div>
+    </section>
+
+    <section style="margin-top:18px" class="card">
+      <div class="section-title">
+        <h2 style="margin:0">Resumo para apresentar</h2>
+        <span class="muted">Texto curto para compartilhar ou colar em trabalho</span>
+      </div>
+      <p class="details" id="summary">Etiqueta é um conjunto de normas sociais que facilita a convivência. Entre as principais estão: cumprimentar, respeitar espaço pessoal, ser pontual, ouvir ativamente, e usar linguagem adequada. Pequenas ações como desligar o celular em reuniões e agradecer fortalecem relações.</p>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button id="btnCopy">Copiar resumo</button>
+        <button id="btnDownload" class="ghost">Baixar como .txt</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>© Regras de Etiqueta — Guia Prático</div>
+    <div class="muted">Feito como exemplo — personalize como quiser</div>
+  </footer>
+
+  <script>
+    // Theme toggle
+    const btnTheme = document.getElementById('btnTheme');
+    const root = document.documentElement;
+    btnTheme.addEventListener('click', ()=>{
+      const dark = root.getAttribute('data-theme') === 'dark';
+      if(dark){ root.removeAttribute('data-theme'); btnTheme.textContent='Modo escuro'; btnTheme.setAttribute('aria-pressed', 'false') }
+      else{ root.setAttribute('data-theme','dark'); btnTheme.textContent='Modo claro'; btnTheme.setAttribute('aria-pressed','true') }
+    });
+
+    // Expand cards on click
+    document.querySelectorAll('[data-index]').forEach(card=>{
+      card.addEventListener('click', (e)=>{
+        // prevent toggling when clicking inside buttons
+        if(e.target.tagName.toLowerCase()==='button') return;
+        card.classList.toggle('open');
+      })
+    });
+
+    // Print
+    document.getElementById('btnPrint').addEventListener('click', ()=>{
+      window.print();
+    });
+
+    // Quiz data
+    const quiz = [
+      {q:'O que é ouvir ativamente?', opts:['Preencher silêncio falando','Interromper para concordar','Prestar atenção, confirmar e fazer perguntas'], a:2},
+      {q:'Quando o celular deve ficar em modo silencioso?', opts:['Só em cinemas','Em reuniões, palestras e jantares formais','Nunca'], a:1},
+      {q:'É correto usar gírias em uma apresentação formal?', opts:['Sim, sempre','Não — adapte a linguagem ao público','Só se tiver tempo extra'], a:1}
+    ];
+
+    const quizArea = document.getElementById('quizArea');
+    let answers = Array(quiz.length).fill(null);
+
+    function renderQuiz(){
+      quizArea.innerHTML='';
+      quiz.forEach((item,i)=>{
+        const div = document.createElement('div');
+        div.className='quiz-question card';
+        div.innerHTML = `<div style="font-weight:600">${i+1}. ${item.q}</div><div class="options" data-q="${i}"></div>`;
+        quizArea.appendChild(div);
+        const opts = div.querySelector('.options');
+        item.opts.forEach((o,j)=>{
+          const opt = document.createElement('div');
+          opt.className='opt';
+          opt.tabIndex=0;
+          opt.innerText=o;
+          opt.addEventListener('click', ()=>selectOpt(i,j,opt));
+          opt.addEventListener('keydown', (ev)=>{ if(ev.key==='Enter') selectOpt(i,j,opt) });
+          opts.appendChild(opt);
+        });
+      });
+    }
+
+    function selectOpt(qIdx,optIdx,optEl){
+      const opts = document.querySelectorAll(`.options[data-q="${qIdx}"] .opt`);
+      opts.forEach(x=>x.classList.remove('selected'));
+      optEl.classList.add('selected');
+      answers[qIdx]=optIdx;
+    }
+
+    document.getElementById('btnCheck').addEventListener('click', ()=>{
+      if(answers.includes(null)){
+        document.getElementById('quizResult').textContent = 'Responda todas as perguntas antes de ver o resultado.'; return;
+      }
+      let score=0; answers.forEach((a,i)=>{ if(a===quiz[i].a) score++ });
+      document.getElementById('quizResult').textContent = `Você acertou ${score} de ${quiz.length} perguntas.`;
+    });
+
+    document.getElementById('btnReset').addEventListener('click', ()=>{ answers = Array(quiz.length).fill(null); renderQuiz(); document.getElementById('quizResult').textContent=''; });
+
+    renderQuiz();
+
+    // Copy summary
+    document.getElementById('btnCopy').addEventListener('click', async ()=>{
+      const text = document.getElementById('summary').innerText;
+      try{ await navigator.clipboard.writeText(text); alert('Resumo copiado para a área de transferência!') }
+      catch(e){ prompt('Copie manualmente este texto:', text) }
+    });
+
+    // Download TXT
+    document.getElementById('btnDownload').addEventListener('click', ()=>{
+      const text = document.getElementById('summary').innerText;
+      const blob = new Blob([text],{type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='resumo-etiqueta.txt'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+  </script>
+</body>
+</html>
